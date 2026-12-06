@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.3.4'
-	id 'io.spring.dependency-management' version '1.1.6'
+	id 'org.springframework.boot' version '3.5.16'
+	id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'lk.ijse'
@@ -23,6 +23,12 @@ repositories {
 	mavenCentral()
 }
 
+ext {
+	set('tomcat.version', "10.1.62")
+	set('jackson-bom.version', "2.21.9")
+	set('log4j2.version', "2.25.6")
+}
+
 dependencies {
 	implementation group: 'org.modelmapper', name: 'modelmapper', version: '3.2.1'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -39,7 +45,7 @@ dependencies {
 	implementation group: 'io.jsonwebtoken', name: 'jjwt-api', version: '0.12.6'
 	runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-impl', version: '0.12.6'
 	runtimeOnly group: 'io.jsonwebtoken', name: 'jjwt-jackson', version:'0.12.6'
-	implementation 'org.apache.commons:commons-lang3:3.12.0' // library for string manipulation (processing)
+	implementation 'org.apache.commons:commons-lang3:3.22.0' // library for string manipulation (processing)
 }
 
 tasks.named('test') {
